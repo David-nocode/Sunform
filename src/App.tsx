@@ -386,7 +386,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-[#111111] flex flex-col">
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#111111] flex flex-col">
       {/* Clean 2-Zone Minimal Top Bar */}
       <header className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4">
         <a
@@ -517,9 +517,9 @@ export default function App() {
                   />
                 </button>
               ) : (
-                /* Step 4: Compact Direct Typing Input with uniform button text size */
+                /* Step 4: Responsive Direct Typing Input constrained inside viewport */
                 <div
-                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 h-[40px] sm:h-[46px] rounded-[12px] border transition-colors shrink-0 ${
+                  className={`inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-4 h-[40px] sm:h-[46px] rounded-[12px] border transition-colors min-w-0 flex-1 max-w-[268px] sm:flex-none sm:max-w-none ${
                     step4ValidationErr || errorMsg
                       ? 'bg-white border-[#dc2626]'
                       : step4Valid
@@ -529,7 +529,7 @@ export default function App() {
                 >
                   {inputMode === 'ghs' && monthlyInput.trim().length > 0 && (
                     <span
-                      className={`text-[12px] sm:text-[13px] font-medium ${
+                      className={`text-[12px] sm:text-[13px] font-medium shrink-0 ${
                         step4Valid ? 'text-white/80' : 'text-[#6b7280]'
                       }`}
                     >
@@ -539,8 +539,8 @@ export default function App() {
                   <input
                     id="monthly-bill-input"
                     type="number"
+                    inputMode="decimal"
                     step="any"
-                    autoFocus
                     aria-label="Enter monthly ECG bill"
                     value={monthlyInput}
                     onChange={(e) => {
@@ -548,7 +548,7 @@ export default function App() {
                       setErrorMsg(null);
                     }}
                     placeholder="Enter monthly ECG bill"
-                    className={`w-[132px] sm:w-[190px] bg-transparent text-[12px] sm:text-[13px] font-medium tabular-nums focus:outline-none ${
+                    className={`min-w-0 flex-1 w-full sm:w-[190px] bg-transparent text-[12px] sm:text-[13px] font-medium tabular-nums focus:outline-none ${
                       step4Valid
                         ? 'text-white placeholder:text-white/60'
                         : 'text-[#111111] placeholder:text-[#71717a]'
@@ -754,7 +754,7 @@ export default function App() {
             )}
 
             {/* Step 1..4 label positioned UNDER the button */}
-            <p className="mt-3 sm:mt-4 text-[11px] sm:text-[12px] text-[#9ca3af] tabular-nums">
+            <p className="mt-3 sm:mt-4 text-[10px] sm:text-[11px] text-[#9ca3af] tabular-nums">
               {stepUnderButtonLabel[step]}
             </p>
           </form>
