@@ -1,0 +1,6 @@
+{
+  "name": "Sunform Ghana — Solar System Sizing & Cost Calculator",
+  "description": "Quick Mode solar sizing, protection engineering, and Ghana Cedi bill of materials calculator with an interactive 3D clay house and store model.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
