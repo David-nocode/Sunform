@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -80,6 +80,9 @@ export default function App() {
   const [isCalculating, setIsCalculating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const [dropdownPlacement, setDropdownPlacement] = useState<'bottom' | 'top'>('bottom');
+  const [dropdownMaxHeight, setDropdownMaxHeight] = useState<number>(320);
+
   const dropdownWrapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -116,6 +119,39 @@ export default function App() {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, []);
+
+  useLayoutEffect(() => {
+    if (!dropdownOpen || step >= 4 || !dropdownWrapRef.current) return;
+
+    const updatePlacement = () => {
+      const el = dropdownWrapRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.visualViewport?.height ?? window.innerHeight;
+      const pad = 16;
+      const spaceBelow = Math.max(0, vh - rect.bottom - pad);
+      const spaceAbove = Math.max(0, rect.top - pad);
+      const estimatedNeeded = step === 3 ? 260 : 175;
+
+      if (spaceBelow < estimatedNeeded && spaceAbove > spaceBelow) {
+        setDropdownPlacement('top');
+        setDropdownMaxHeight(Math.max(140, Math.floor(spaceAbove - 10)));
+      } else {
+        setDropdownPlacement('bottom');
+        setDropdownMaxHeight(Math.max(140, Math.floor(spaceBelow - 10)));
+      }
+    };
+
+    updatePlacement();
+    window.addEventListener('resize', updatePlacement);
+    window.addEventListener('scroll', updatePlacement, { passive: true });
+    window.visualViewport?.addEventListener('resize', updatePlacement);
+    return () => {
+      window.removeEventListener('resize', updatePlacement);
+      window.removeEventListener('scroll', updatePlacement);
+      window.visualViewport?.removeEventListener('resize', updatePlacement);
+    };
+  }, [dropdownOpen, step]);
 
   const activeRange = (spec?.tariffRanges ?? FALLBACK_RANGES)[buildingType];
 
@@ -386,7 +422,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#111111] flex flex-col">
+    <div className="min-h-[100dvh] overflow-x-clip bg-white text-[#111111] flex flex-col">
       {/* Clean 2-Zone Minimal Top Bar */}
       <header className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-4">
         <a
@@ -601,11 +637,16 @@ export default function App() {
                 </button>
               )}
 
-              {/* Left-Aligned Floating Dropdown Card (Steps 1–3) */}
+              {/* Left-Aligned Floating Dropdown Card (Steps 1–3, auto-positioned within viewport) */}
               {dropdownOpen && step < 4 && (
                 <div
                   role="listbox"
-                  className="absolute top-[calc(100%+10px)] left-1/2 -translate-x-1/2 z-30 w-[min(320px,90vw)] bg-white rounded-[16px] border border-black/[0.1] shadow-xl p-2 text-left"
+                  style={{ maxHeight: `${dropdownMaxHeight}px` }}
+                  className={`absolute left-1/2 -translate-x-1/2 z-30 w-[min(320px,calc(100vw-24px))] overflow-y-auto bg-white rounded-[16px] border border-black/[0.1] shadow-xl p-2 text-left ${
+                    dropdownPlacement === 'top'
+                      ? 'bottom-[calc(100%+10px)]'
+                      : 'top-[calc(100%+10px)]'
+                  }`}
                 >
                   {step === 1 && (
                     <div className="space-y-1 text-left">
