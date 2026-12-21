@@ -917,13 +917,21 @@ export const SolarClayScene: React.FC<SolarClaySceneProps> = ({
     renderer.domElement.addEventListener('pointermove', onPointerMove);
     renderer.domElement.addEventListener('pointerleave', onPointerLeave);
 
+    const updateResponsiveScale = (w: number) => {
+      const mobileScale = w < 540 ? 0.72 : 1;
+      stageGroup.scale.setScalar(mobileScale);
+      contactPlane.scale.setScalar(mobileScale);
+    };
+    updateResponsiveScale(width);
+
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
-        const w = Math.max(entry.contentRect.width, 320);
-        const h = Math.max(entry.contentRect.height, 260);
+        const w = Math.max(entry.contentRect.width, 260);
+        const h = Math.max(entry.contentRect.height, 180);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
+        updateResponsiveScale(w);
       }
     });
     resizeObserver.observe(container);
@@ -1078,7 +1086,7 @@ export const SolarClayScene: React.FC<SolarClaySceneProps> = ({
   return (
     <div className="relative w-full max-w-[780px] mx-auto select-none">
       {/* 3D Clay Viewport */}
-      <div className="relative w-full h-[265px] sm:h-[305px] md:h-[330px] overflow-hidden rounded-[20px]">
+      <div className="relative w-full h-[180px] sm:h-[275px] md:h-[320px] overflow-hidden rounded-[20px]">
         {webglUnavailable ? (
           <div className="w-full h-full flex flex-col items-center justify-center bg-[#fafafa] border border-black/[0.06] rounded-[20px] px-6 text-center">
             <p className="font-serif text-2xl text-[#111111]">

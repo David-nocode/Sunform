@@ -253,17 +253,17 @@ export const UnitPricesModal: React.FC<UnitPricesModalProps> = ({
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm text-[#555555] hover:text-[#111111] rounded-[10px] hover:bg-[#f5f5f4] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-3.5 py-2 text-[12px] sm:text-[13px] font-medium text-[#555555] hover:text-[#111111] rounded-[10px] hover:bg-[#f5f5f4] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             Reset defaults
           </button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-sm text-[#555555] hover:text-[#111111] rounded-[10px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-3.5 py-2 text-[12px] sm:text-[13px] font-medium text-[#555555] hover:text-[#111111] rounded-[10px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Cancel
             </button>
@@ -273,7 +273,7 @@ export const UnitPricesModal: React.FC<UnitPricesModalProps> = ({
                 onSave(draft, fxDraft);
                 onClose();
               }}
-              className="px-5 py-2.5 text-sm font-medium bg-[#111111] text-white rounded-[12px] hover:bg-[#262626] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 text-[12px] sm:text-[13px] font-medium bg-[#111111] text-white rounded-[12px] hover:bg-[#262626] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               Apply unit prices
             </button>

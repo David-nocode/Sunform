@@ -118,85 +118,86 @@ export const ResultOverlay: React.FC<ResultOverlayProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-3 sm:p-6"
+      className="fixed inset-0 z-40 flex items-center justify-center bg-black/40 p-4 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="result-overlay-title"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[860px] max-h-[90vh] overflow-y-auto bg-white rounded-[24px] border border-black/[0.08] shadow-2xl p-6 sm:p-9"
+        className="relative w-full max-w-[860px]"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Overlay Header */}
-        <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-black/[0.08]">
-          <div>
-            <p className="text-xs text-[#666666]">
-              {inputs.buildingType === 'house' ? 'Home' : 'Store'}
-              {' · '}
-              {inputs.region.name} ({inputs.region.psh.toFixed(1)} hrs of strong sun/day)
-              {' · '}
-              {formatMoney(tariffBreakdown.monthlySpendGhs, currency, fx)}/mo ECG bill
-            </p>
-            <h2
-              id="result-overlay-title"
-              className="font-serif text-3xl sm:text-4xl text-[#111111] tracking-tight mt-1"
-            >
-              Here’s what your solar setup looks like
-            </h2>
-          </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close result screen"
+          className="no-print absolute -top-3 -right-2.5 sm:-top-3.5 sm:-right-3.5 z-20 inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-[#111111] border border-black/[0.1] shadow-lg hover:bg-[#f5f5f4] transition-colors cursor-pointer"
+        >
+          <X className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
+        </button>
 
-          <div className="no-print flex items-center gap-2.5">
-            <div className="inline-flex items-center p-1 bg-[#f5f5f4] rounded-[10px] border border-black/[0.06]">
-              <button
-                type="button"
-                onClick={() => onCurrencyChange('GHS')}
-                className={`px-3 py-1 text-xs font-medium rounded-[7px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  currency === 'GHS'
-                    ? 'bg-white text-[#111111] shadow-sm'
-                    : 'text-[#666666] hover:text-[#111111]'
-                }`}
+        <div className="w-full max-h-[88vh] overflow-y-auto bg-white rounded-[24px] border border-black/[0.08] shadow-2xl p-6 sm:p-9">
+          {/* Top Overlay Header */}
+          <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-black/[0.08]">
+            <div>
+              <p className="text-xs text-[#666666]">
+                {inputs.buildingType === 'house' ? 'Home' : 'Store'}
+                {' · '}
+                {inputs.region.name} ({inputs.region.psh.toFixed(1)} hrs of strong sun/day)
+                {' · '}
+                {formatMoney(tariffBreakdown.monthlySpendGhs, currency, fx)}/mo ECG bill
+              </p>
+              <h2
+                id="result-overlay-title"
+                className="font-serif text-2xl sm:text-4xl text-[#111111] tracking-tight mt-1"
               >
-                GHS (₵)
-              </button>
-              <button
-                type="button"
-                onClick={() => onCurrencyChange('USD')}
-                className={`px-3 py-1 text-xs font-medium rounded-[7px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                  currency === 'USD'
-                    ? 'bg-white text-[#111111] shadow-sm'
-                    : 'text-[#666666] hover:text-[#111111]'
-                }`}
-              >
-                USD ($)
-              </button>
+                Here’s what your solar setup looks like
+              </h2>
             </div>
 
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close result screen"
-              className="p-2 rounded-[10px] text-[#555555] hover:text-[#111111] hover:bg-[#f5f5f4] transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
+            <div className="no-print flex items-center gap-2">
+              <div className="inline-flex items-center p-1 bg-[#f5f5f4] rounded-[10px] border border-black/[0.06]">
+                <button
+                  type="button"
+                  onClick={() => onCurrencyChange('GHS')}
+                  className={`px-3 py-1 text-[12px] sm:text-[13px] font-medium rounded-[7px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    currency === 'GHS'
+                      ? 'bg-white text-[#111111] shadow-sm'
+                      : 'text-[#666666] hover:text-[#111111]'
+                  }`}
+                >
+                  GHS (₵)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onCurrencyChange('USD')}
+                  className={`px-3 py-1 text-[12px] sm:text-[13px] font-medium rounded-[7px] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    currency === 'USD'
+                      ? 'bg-white text-[#111111] shadow-sm'
+                      : 'text-[#666666] hover:text-[#111111]'
+                  }`}
+                >
+                  USD ($)
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
 
         {/* PRIMARY SPOTLIGHT: Total Setup Cost & Money Saved / Payback */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-6">
-          <div className="p-6 sm:p-7 rounded-[18px] bg-[#111111] text-white flex flex-col justify-between">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-5 sm:py-6">
+          <div className="p-5 sm:p-7 rounded-[18px] bg-[#111111] text-white flex flex-col justify-between">
             <div>
-              <p className="text-xs text-white/70">Total cost to get set up</p>
-              <p className="font-serif text-4xl sm:text-[42px] leading-tight text-white mt-2 tabular-nums">
+              <p className="text-[11px] sm:text-xs text-white/70">Total cost to get set up</p>
+              <p className="font-serif text-3xl sm:text-[42px] leading-tight text-white mt-2 tabular-nums">
                 {formatMoney(costs.lowEstimateGhs, currency, fx)} –{' '}
                 {formatMoney(costs.highEstimateGhs, currency, fx)}
               </p>
-              <p className="text-xs text-white/70 mt-2">
+              <p className="text-[11px] sm:text-xs text-white/70 mt-2">
                 Covers all panels, battery, inverter, wires, safety switches &amp; installation.
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-white/15 flex items-baseline justify-between text-xs">
+            <div className="mt-4 pt-3.5 border-t border-white/15 flex items-baseline justify-between text-xs">
               <span className="text-white/70">Typical price</span>
               <span className="text-sm font-medium text-white tabular-nums">
                 {formatMoney(costs.totalInstalledGhs, currency, fx)}
@@ -204,25 +205,25 @@ export const ResultOverlay: React.FC<ResultOverlayProps> = ({
             </div>
           </div>
 
-          <div className="p-6 sm:p-7 rounded-[18px] bg-[#f7f7f5] border border-black/[0.07] flex flex-col justify-between">
+          <div className="p-5 sm:p-7 rounded-[18px] bg-[#f7f7f5] border border-black/[0.07] flex flex-col justify-between">
             <div>
-              <p className="text-xs text-[#666666]">
+              <p className="text-[11px] sm:text-xs text-[#666666]">
                 Money you save &amp; when it pays you back
               </p>
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mt-2">
-                <p className="font-serif text-4xl sm:text-[42px] leading-tight text-[#111111] tabular-nums">
+                <p className="font-serif text-3xl sm:text-[42px] leading-tight text-[#111111] tabular-nums">
                   {formatMoney(savings.monthlyBillSavingsGhs, currency, fx)}
-                  <span className="text-xl text-[#555555] font-sans font-normal">/mo</span>
+                  <span className="text-lg sm:text-xl text-[#555555] font-sans font-normal">/mo</span>
                 </p>
-                <span className="text-sm font-medium text-[#111111] tabular-nums">
+                <span className="text-xs sm:text-sm font-medium text-[#111111] tabular-nums">
                   · pays back in ~{savings.paybackYears.toFixed(1)} years
                 </span>
               </div>
-              <p className="text-xs text-[#555555] mt-2">
+              <p className="text-[11px] sm:text-xs text-[#555555] mt-2">
                 After {savings.paybackYears.toFixed(1)} years, the electricity your roof makes is yours free and clear.
               </p>
             </div>
-            <div className="mt-5 pt-4 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs text-[#555555] tabular-nums">
+            <div className="mt-4 pt-3.5 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#555555] tabular-nums">
               <span>
                 Saves {formatMoney(savings.annualSavingsGhs, currency, fx)} every year
               </span>
@@ -307,7 +308,7 @@ export const ResultOverlay: React.FC<ResultOverlayProps> = ({
                     <button
                       type="button"
                       onClick={handleExportCsv}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111111] bg-white border border-black/[0.12] rounded-[9px] hover:bg-[#fafafa] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] sm:text-[13px] font-medium text-[#111111] bg-white border border-black/[0.12] rounded-[9px] hover:bg-[#fafafa] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Download CSV
@@ -315,7 +316,7 @@ export const ResultOverlay: React.FC<ResultOverlayProps> = ({
                     <button
                       type="button"
                       onClick={() => window.print()}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#111111] bg-white border border-black/[0.12] rounded-[9px] hover:bg-[#fafafa] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] sm:text-[13px] font-medium text-[#111111] bg-white border border-black/[0.12] rounded-[9px] hover:bg-[#fafafa] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       <Printer className="w-3.5 h-3.5" />
                       Print
@@ -427,7 +428,7 @@ export const ResultOverlay: React.FC<ResultOverlayProps> = ({
                           key={p}
                           type="button"
                           onClick={() => onCablePresetChange(p)}
-                          className={`px-2 py-0.5 text-[11px] font-medium rounded-[6px] capitalize transition-colors cursor-pointer ${
+                          className={`px-2 py-0.5 text-[12px] sm:text-[13px] font-medium rounded-[6px] capitalize transition-colors cursor-pointer ${
                             activeCablePreset === p
                               ? 'bg-white text-[#111111] shadow-sm'
                               : 'text-[#666666] hover:text-[#111111]'
@@ -470,23 +471,24 @@ export const ResultOverlay: React.FC<ResultOverlayProps> = ({
         </div>
 
         {/* Overlay Footer Actions */}
-        <div className="no-print mt-7 pt-5 border-t border-black/[0.08] flex flex-wrap items-center justify-between gap-3">
+        <div className="no-print mt-7 pt-5 border-t border-black/[0.08] flex flex-nowrap items-center justify-between gap-2">
           <button
             type="button"
             onClick={onOpenUnitPrices}
-            className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium text-[#555555] hover:text-[#111111] bg-[#f5f5f4] hover:bg-[#eae9e7] rounded-[10px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-[12px] sm:text-[13px] font-medium text-[#555555] hover:text-[#111111] bg-[#f5f5f4] hover:bg-[#eae9e7] rounded-[10px] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
-            Change part prices
+            Part prices
           </button>
 
           <button
             type="button"
             onClick={onClose}
-            className="px-6 py-2.5 text-sm font-medium bg-[#111111] text-white rounded-[12px] hover:bg-[#262626] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-4 py-2.5 text-[12px] sm:text-[13px] font-medium bg-[#111111] text-white rounded-[10px] hover:bg-[#262626] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            Change my answers
+            Change answers
           </button>
+        </div>
         </div>
       </div>
     </div>
