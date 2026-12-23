@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -837,6 +838,7 @@ export default function App() {
           }}
         />
       )}
+      <Analytics />
     </div>
   );
 }
